@@ -2,6 +2,7 @@
  * Persistent background music controller backed by the exact uploaded audio track.
  * Uses a single HTMLAudioElement instance so music continues smoothly across
  * scrolling and section interactions without ever restarting.
+ * Tuned for iOS Safari (read-only volume, touch-gesture play) and desktop browsers.
  */
 const TARGET_VOLUME = 0.55;
 const TRACK_SRC = '/audio/wedding-theme.m4a';
@@ -12,6 +13,31 @@ class WeddingAudioController {
     this.fadeRaf = 0;
     this.isMuted = false;
     this.hasStarted = false;
+    this.canControlVolume = null;
+    this.listeners = new Set();
+  }
+
+  subscribe(fn) {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
+  }
+
+  notify(isPlaying) {
+    this.listeners.forEach((fn) => fn(isPlaying));
+  }
+
+  detectVolumeControl(audio) {
+    if (this.canControlVolume !== null) return this.canControlVolume;
+    try {
+      const prev = audio.volume;
+      const testVal = prev === 0.5 ? 0.45 : 0.5;
+      audio.volume = testVal;
+      this.canControlVolume = Math.abs(audio.volume - testVal) < 0.02;
+      audio.volume = prev;
+    } catch {
+      this.canControlVolume = false;
+    }
+    return this.canControlVolume;
   }
 
   ensureAudio() {
@@ -20,11 +46,35 @@ class WeddingAudioController {
     audio.loop = true;
     audio.preload = 'auto';
     audio.playsInline = true;
-    try {
+    audio.setAttribute('playsinline', '');
+    audio.setAttribute('webkit-playsinline', '');
+
+    if (this.detectVolumeControl(audio)) {
       audio.volume = 0;
-    } catch {
-      // iOS Safari treats volume as read-only
     }
+
+    // Fallback loop guard in case an older mobile browser ignores loop=true on m4a
+    audio.addEventListener('ended', () => {
+      if (!this.isMuted) {
+        audio.currentTime = 0;
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    });
+
+    // Keep UI synced if iOS Control Center or lock screen pauses playback
+    audio.addEventListener('pause', () => {
+      if (!this.fadeRaf && !this.isMuted) {
+        this.isMuted = true;
+        this.notify(false);
+      }
+    });
+
+    audio.addEventListener('play', () => {
+      this.isMuted = false;
+      this.notify(true);
+    });
+
     this.audio = audio;
     return audio;
   }
@@ -37,7 +87,12 @@ class WeddingAudioController {
       this.fadeRaf = 0;
     }
 
-    const startVol = typeof audio.volume === 'number' ? audio.volume : target;
+    if (!this.detectVolumeControl(audio)) {
+      if (onDone) onDone();
+      return;
+    }
+
+    const startVol = audio.volume;
     const startTime = performance.now();
 
     const step = (now) => {
@@ -46,7 +101,7 @@ class WeddingAudioController {
       try {
         audio.volume = Math.max(0, Math.min(1, startVol + (target - startVol) * eased));
       } catch {
-        // Ignore read-only volume platforms (e.g., iOS Safari)
+        // Ignore read-only volume platforms
       }
       if (progress < 1) {
         this.fadeRaf = requestAnimationFrame(step);
@@ -74,12 +129,8 @@ class WeddingAudioController {
       return;
     }
 
-    if (!this.hasStarted) {
-      try {
-        audio.volume = 0;
-      } catch {
-        // ignore
-      }
+    if (!this.hasStarted && this.detectVolumeControl(audio)) {
+      audio.volume = 0;
     }
 
     const playPromise = audio.play();
@@ -89,6 +140,7 @@ class WeddingAudioController {
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {
         this.isMuted = true;
+        this.notify(false);
         if (onBlocked) onBlocked();
       });
     }
@@ -100,7 +152,7 @@ class WeddingAudioController {
 
     if (!this.isMuted && !audio.paused) {
       this.isMuted = true;
-      this.fadeVolume(0, 260, () => {
+      this.fadeVolume(0, 220, () => {
         audio.muted = true;
         audio.pause();
       });
@@ -114,7 +166,10 @@ class WeddingAudioController {
     this.fadeVolume(TARGET_VOLUME, 450);
 
     if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {});
+      playPromise.catch(() => {
+        this.isMuted = true;
+        this.notify(false);
+      });
     }
     return true;
   }

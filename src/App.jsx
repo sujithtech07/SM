@@ -27,6 +27,9 @@ export default function App() {
 
   useEffect(() => {
     ambientAudio.ensureAudio();
+    return ambientAudio.subscribe((playing) => {
+      setIsPlaying(playing);
+    });
   }, []);
 
   useEffect(() => {

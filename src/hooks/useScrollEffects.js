@@ -31,7 +31,14 @@ export function useScrollEffects(enabled) {
       }
     );
 
-    targets.forEach((el) => observer.observe(el));
+    targets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.96) {
+        el.classList.add('is-revealed');
+      } else {
+        observer.observe(el);
+      }
+    });
 
     // Parallax fallback only where native view() scroll-driven animations are unsupported
     const supportsScrollDriven =

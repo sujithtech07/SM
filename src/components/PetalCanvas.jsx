@@ -165,6 +165,10 @@ export default function PetalCanvas({ active, burstTrigger }) {
 
     resize();
     window.addEventListener('resize', resize);
+    const vv = window.visualViewport;
+    if (vv) {
+      vv.addEventListener('resize', resize);
+    }
 
     // Seed subtle ambient particles if empty
     const { width: initW, height: initH } = getCanvasDims();
@@ -179,10 +183,10 @@ export default function PetalCanvas({ active, burstTrigger }) {
       }
     }
 
-    lastScrollYRef.current = window.scrollY;
+    lastScrollYRef.current = Math.max(0, window.scrollY || window.pageYOffset || 0);
 
     const onScroll = () => {
-      const currentY = window.scrollY;
+      const currentY = Math.max(0, window.scrollY || window.pageYOffset || 0);
       const delta = currentY - lastScrollYRef.current;
       lastScrollYRef.current = currentY;
       scrollDeltaQueueRef.current += delta;
@@ -326,6 +330,9 @@ export default function PetalCanvas({ active, burstTrigger }) {
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
+      if (vv) {
+        vv.removeEventListener('resize', resize);
+      }
       window.removeEventListener('scroll', onScroll);
     };
   }, [active]);

@@ -1,4 +1,4 @@
-export const STORAGE_KEY = 'sajai_mythili_wedding_v1';
+export const STORAGE_KEY = 'sajai_mythili_wedding_v2';
 
 export const DEFAULT_WEDDING_DATA = {
   opening: {
@@ -37,7 +37,7 @@ export const DEFAULT_WEDDING_DATA = {
     brideLabel: 'THE BRIDE',
     brideFullName: 'Mythili',
     brideRelation: 'Daughter of',
-    brideParents: 'Mr. R. Balasubramanian & Mrs. V. Lakshmi',
+    brideParents: 'Mr. Sampath Kumar & Mrs. Kamalam',
     brideOrigin: 'Pollachi, Tamil Nadu, India',
   },
   wedding: {
