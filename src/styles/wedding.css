@@ -123,30 +123,6 @@ a:focus-visible,
   color: #6b4e38;
 }
 
-.floating-edit-btn {
-  position: fixed;
-  bottom: 16px;
-  right: max(14px, calc(50% - 215px + 14px));
-  z-index: 60;
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  border: 1px solid rgba(201, 150, 63, 0.5);
-  background: rgba(52, 5, 8, 0.78);
-  backdrop-filter: blur(8px);
-  color: #f6dfaa;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.floating-edit-btn:hover {
-  transform: scale(1.08);
-  background: #5e0e13;
-}
-
 /* =========================================================
    TEMPLE PILLARS & GARLANDS
 ========================================================= */

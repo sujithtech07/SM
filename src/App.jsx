@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Volume2, VolumeX, Pencil } from 'lucide-react';
+import { Volume2, VolumeX } from 'lucide-react';
 import { loadWeddingData, saveWeddingData } from './data/weddingData';
 import { ambientAudio } from './utils/ambientAudio';
 import { useScrollEffects } from './hooks/useScrollEffects';
@@ -64,19 +64,6 @@ export default function App() {
             title={isPlaying ? 'Mute music' : 'Unmute music'}
           >
             {isPlaying ? <Volume2 size={14} /> : <VolumeX size={14} />}
-          </button>
-        )}
-
-        {/* Unobtrusive bottom-right edit trigger */}
-        {doorsOpened && (
-          <button
-            type="button"
-            className="floating-edit-btn"
-            onClick={() => setIsEditorOpen(true)}
-            aria-label="Edit invitation details"
-            title="Edit invitation details"
-          >
-            <Pencil size={13} />
           </button>
         )}
 
