@@ -1,4 +1,4 @@
-export const STORAGE_KEY = 'sajai_mythili_wedding_v2';
+export const STORAGE_KEY = 'sajai_mythili_wedding_v3';
 
 export const DEFAULT_WEDDING_DATA = {
   opening: {
@@ -11,7 +11,8 @@ export const DEFAULT_WEDDING_DATA = {
     groomName: 'Sajai',
     connector: 'Weds',
     brideName: 'Mythili',
-    weddingDateISO: '2027-04-18T07:30:00+05:30',
+    loveStoryHeading: 'Our Love Story Began ❤️',
+    loveStoryStartISO: '2017-06-08T00:00:00+05:30',
     dateBadge: 'Sunday, 18 April 2027 • Pollachi, Tamil Nadu',
   },
   gratefulHearts: {
@@ -31,7 +32,7 @@ export const DEFAULT_WEDDING_DATA = {
     groomLabel: 'THE GROOM',
     groomFullName: 'Sajai',
     groomRelation: 'Son of',
-    groomParents: 'Mr. S. Sundararajan & Mrs. M. Kalaiselvi',
+    groomParents: 'Mr. Manikandaraj K.V & Mrs. Karpagam M',
     groomOrigin: 'Pollachi, Tamil Nadu, India',
     connector: 'And',
     brideLabel: 'THE BRIDE',

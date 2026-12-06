@@ -396,8 +396,8 @@ a:focus-visible,
   right: 0;
   z-index: 12;
   width: 100%;
-  padding: clamp(58px, 19vw, 82px) clamp(38px, 11.5vw, 52px) 0;
-  padding: clamp(58px, 19cqw, 82px) clamp(38px, 11.5cqw, 52px) 0;
+  padding: clamp(50px, 16.8vw, 72px) clamp(38px, 11.5vw, 52px) 0;
+  padding: clamp(50px, 16.8cqw, 72px) clamp(38px, 11.5cqw, 52px) 0;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -405,40 +405,62 @@ a:focus-visible,
 }
 
 .hero-quote {
-  margin: 0 0 clamp(6px, 2.2vw, 10px);
-  margin: 0 0 clamp(6px, 2.2cqw, 10px);
+  margin: 0 0 clamp(4px, 1.4vw, 7px);
+  margin: 0 0 clamp(4px, 1.4cqw, 7px);
   max-width: 265px;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(0.72rem, 3.1vw, 0.84rem);
-  font-size: clamp(0.72rem, 3.1cqw, 0.84rem);
-  line-height: 1.32;
+  font-size: clamp(0.68rem, 2.85vw, 0.8rem);
+  font-size: clamp(0.68rem, 2.85cqw, 0.8rem);
+  line-height: 1.28;
   color: #5c402a;
 }
 
 .hero-names {
-  margin-bottom: clamp(8px, 2.8vw, 12px);
-  margin-bottom: clamp(8px, 2.8cqw, 12px);
+  margin-bottom: clamp(6px, 2vw, 9px);
+  margin-bottom: clamp(6px, 2cqw, 9px);
 }
 
 .hero-name {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(2.05rem, 9.4vw, 2.6rem);
-  font-size: clamp(2.05rem, 9.4cqw, 2.6rem);
-  line-height: 0.98;
+  font-size: clamp(1.85rem, 8.3vw, 2.25rem);
+  font-size: clamp(1.85rem, 8.3cqw, 2.25rem);
+  line-height: 0.96;
   color: #361d10;
   letter-spacing: 0.01em;
 }
 
 .hero-connector {
-  margin: 2px 0;
+  margin: 1px 0;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(0.96rem, 4.2vw, 1.15rem);
-  font-size: clamp(0.96rem, 4.2cqw, 1.15rem);
+  font-size: clamp(0.88rem, 3.8vw, 1.05rem);
+  font-size: clamp(0.88rem, 3.8cqw, 1.05rem);
   color: #7c583c;
+}
+
+.love-story-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: clamp(210px, 60vw, 254px);
+  max-width: clamp(210px, 60cqw, 254px);
+}
+
+.love-story-heading {
+  margin: 0 0 clamp(4px, 1.3vw, 6px);
+  margin: 0 0 clamp(4px, 1.3cqw, 6px);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(0.76rem, 3vw, 0.88rem);
+  font-size: clamp(0.76rem, 3cqw, 0.88rem);
+  line-height: 1.15;
+  color: #6c1116;
+  letter-spacing: 0.02em;
 }
 
 .countdown-row {
@@ -451,12 +473,16 @@ a:focus-visible,
   max-width: clamp(210px, 60cqw, 260px);
 }
 
+.countdown-row--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .countdown-card {
   background: rgba(255, 252, 246, 0.92);
   border: 1px solid rgba(196, 159, 102, 0.48);
   border-radius: 9px;
-  padding: clamp(5px, 1.6vw, 8px) 3px;
-  padding: clamp(5px, 1.6cqw, 8px) 3px;
+  padding: clamp(4px, 1.3vw, 6px) 3px;
+  padding: clamp(4px, 1.3cqw, 6px) 3px;
   box-shadow: 0 4px 12px rgba(72, 42, 16, 0.09);
   display: flex;
   flex-direction: column;
@@ -466,8 +492,8 @@ a:focus-visible,
 
 .countdown-num {
   font-family: var(--font-display);
-  font-size: clamp(1.05rem, 4.6vw, 1.32rem);
-  font-size: clamp(1.05rem, 4.6cqw, 1.32rem);
+  font-size: clamp(1rem, 4.3vw, 1.24rem);
+  font-size: clamp(1rem, 4.3cqw, 1.24rem);
   font-weight: 600;
   line-height: 1;
   color: #381e10;
@@ -480,6 +506,40 @@ a:focus-visible,
   font-weight: 600;
   letter-spacing: 0.14em;
   color: #846243;
+}
+
+.love-elapsed-pill {
+  margin-top: clamp(4px, 1.3vw, 6px);
+  margin-top: clamp(4px, 1.3cqw, 6px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.9);
+  border: 1px solid rgba(196, 159, 102, 0.42);
+  box-shadow: 0 3px 10px rgba(72, 42, 16, 0.07);
+  font-size: clamp(0.54rem, 2.2vw, 0.64rem);
+  font-size: clamp(0.54rem, 2.2cqw, 0.64rem);
+  color: #5c402a;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.love-elapsed-date {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #7c583c;
+}
+
+.love-elapsed-sep {
+  color: #c9963f;
+}
+
+.love-elapsed-clock {
+  font-weight: 600;
+  color: #381e10;
 }
 
 /* =========================================================

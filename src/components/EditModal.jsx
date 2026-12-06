@@ -164,10 +164,15 @@ export default function EditModal({ isOpen, onClose, data, onChange }) {
                   onChange={(v) => updateField('hero', 'brideName', v)}
                 />
                 <Field
-                  label="Countdown Target (ISO Date-Time)"
-                  value={draft.hero.weddingDateISO}
-                  onChange={(v) => updateField('hero', 'weddingDateISO', v)}
-                  hint="Example: 2027-04-18T07:30:00+05:30"
+                  label="Love Story Heading"
+                  value={draft.hero.loveStoryHeading || 'Our Love Story Began ❤️'}
+                  onChange={(v) => updateField('hero', 'loveStoryHeading', v)}
+                />
+                <Field
+                  label="Love Story Start (ISO Date-Time)"
+                  value={draft.hero.loveStoryStartISO || '2017-06-08T00:00:00+05:30'}
+                  onChange={(v) => updateField('hero', 'loveStoryStartISO', v)}
+                  hint="Example: 2017-06-08T00:00:00+05:30"
                 />
                 <Field
                   label="Hero Quote"

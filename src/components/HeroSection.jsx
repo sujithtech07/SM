@@ -1,40 +1,55 @@
 import React, { useEffect, useState } from 'react';
 import GoldenAtmosphere from './GoldenAtmosphere';
 
-function getTimeRemaining(targetISO) {
-  const target = new Date(targetISO).getTime();
-  const now = Date.now();
-  const diff = Number.isNaN(target) ? 0 : Math.max(0, target - now);
+function getElapsedLoveStory(startISO) {
+  const start = new Date(startISO);
+  const now = new Date();
 
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const mins = Math.floor((diff / (1000 * 60)) % 60);
-  const secs = Math.floor((diff / 1000) % 60);
+  if (Number.isNaN(start.getTime()) || now <= start) {
+    return {
+      years: '00',
+      months: '00',
+      days: '00',
+    };
+  }
+
+  let years = now.getFullYear() - start.getFullYear();
+  let months = now.getMonth() - start.getMonth();
+  let days = now.getDate() - start.getDate();
+
+  if (days < 0) {
+    const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+    days += prevMonthDays;
+    months -= 1;
+  }
+  if (months < 0) {
+    months += 12;
+    years -= 1;
+  }
 
   return {
-    days: String(days).padStart(2, '0'),
-    hours: String(hours).padStart(2, '0'),
-    mins: String(mins).padStart(2, '0'),
-    secs: String(secs).padStart(2, '0'),
+    years: String(Math.max(0, years)).padStart(2, '0'),
+    months: String(Math.max(0, months)).padStart(2, '0'),
+    days: String(Math.max(0, days)).padStart(2, '0'),
   };
 }
 
 export default function HeroSection({ data, isEntered = false }) {
-  const [countdown, setCountdown] = useState(() => getTimeRemaining(data.weddingDateISO));
+  const startISO = data.loveStoryStartISO || '2017-06-08T00:00:00+05:30';
+  const [elapsed, setElapsed] = useState(() => getElapsedLoveStory(startISO));
 
   useEffect(() => {
-    setCountdown(getTimeRemaining(data.weddingDateISO));
+    setElapsed(getElapsedLoveStory(startISO));
     const timer = window.setInterval(() => {
-      setCountdown(getTimeRemaining(data.weddingDateISO));
-    }, 1000);
+      setElapsed(getElapsedLoveStory(startISO));
+    }, 60000);
     return () => window.clearInterval(timer);
-  }, [data.weddingDateISO]);
+  }, [startISO]);
 
   const boxes = [
-    { value: countdown.days, label: 'DAYS' },
-    { value: countdown.hours, label: 'HOURS' },
-    { value: countdown.mins, label: 'MINS' },
-    { value: countdown.secs, label: 'SECS' },
+    { value: elapsed.years, label: 'YEARS' },
+    { value: elapsed.months, label: 'MONTHS' },
+    { value: elapsed.days, label: 'DAYS' },
   ];
 
   return (
@@ -61,23 +76,29 @@ export default function HeroSection({ data, isEntered = false }) {
         </div>
 
         <div
-          className="countdown-row hero-anim hero-anim--5"
+          className="love-story-wrap hero-anim hero-anim--5"
           role="timer"
           aria-live="off"
-          aria-label="Countdown to the wedding"
+          aria-label="Our Love Story elapsed time since June 8, 2017"
         >
-          {boxes.map((box, idx) => (
-            <div
-              key={box.label}
-              className="countdown-card"
-              style={{ '--card-idx': idx }}
-            >
-              <span key={box.value} className="countdown-num">
-                {box.value}
-              </span>
-              <span className="countdown-label">{box.label}</span>
-            </div>
-          ))}
+          <p className="love-story-heading">
+            {data.loveStoryHeading || 'Our Love Story Began ❤️'}
+          </p>
+
+          <div className="countdown-row countdown-row--3">
+            {boxes.map((box, idx) => (
+              <div
+                key={box.label}
+                className="countdown-card"
+                style={{ '--card-idx': idx }}
+              >
+                <span key={box.value} className="countdown-num">
+                  {box.value}
+                </span>
+                <span className="countdown-label">{box.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
